@@ -1,797 +1,220 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Берег Немаклая (@shorewards) — пристанище на стыке ремёсел и кода</title>
-    <meta name="description" content="Сибирская мастерская-лаборатория Николая Бутина: цифровые нетленки, выкройки одежды «Штаны Вездехода», самоделки и заметки о жизни на земле.">
-    <meta name="zen-verification" content="DHw6xlAaWFbWXAGqZTGf16QFKppslVka651iwtCbdP8tFjE26hvIkgEyDqwPSBnd" />
-    <style>
-        :root {
-            --bg-deep: #0b141a;
-            --bg-card: #122029;
-            --bg-card-hover: #172935;
-            --text-main: #e6edf2;
-            --text-muted: #93a7b5;
-            --accent-warm: #e09f5a;
-            --accent-aurora: #4ecdc4;
-            --accent-forest: #7fb069;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background-color: var(--bg-deep);
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(78, 205, 196, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 25%, rgba(224, 159, 90, 0.07) 0%, transparent 50%);
-            color: var(--text-main);
-            line-height: 1.65;
-            padding: 0 20px;
-        }
-
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 60px 0 80px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 56px;
-        }
-
-        .badge {
-            display: inline-block;
-            font-size: 0.85rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent-aurora);
-            background: rgba(78, 205, 196, 0.1);
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin-bottom: 18px;
-        }
-
-        h1 {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(2.2rem, 5vw, 3.2rem);
-            font-weight: normal;
-            letter-spacing: 0.02em;
-            margin-bottom: 20px;
-            color: #fff;
-        }
-
-        .motto {
-            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 32px;
-            font-style: italic;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .social-btn {
-            text-decoration: none;
-            color: var(--text-main);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .social-btn:hover {
-            border-color: var(--accent-warm);
-            color: var(--accent-warm);
-            transform: translateY(-2px);
-        }
-
-        /* Блок об авторе с фото */
-        .about-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-warm);
-            border-radius: 14px;
-            padding: 28px 32px;
-            margin-bottom: 48px;
-            display: flex;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .author-photo-wrap {
-            flex-shrink: 0;
-            width: 150px;
-            height: 185px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(224, 159, 90, 0.45);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 12px;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            overflow: hidden;
-        }
-
-        .author-photo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .about-content h2 {
-            font-family: Georgia, serif;
-            font-size: 1.4rem;
-            font-weight: normal;
-            margin-bottom: 12px;
-            color: var(--accent-warm);
-        }
-
-        .about-content p {
-            color: var(--text-main);
-            font-size: 1.05rem;
-        }
-
-        .tags-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 18px;
-        }
-
-        .tag {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.04);
-            padding: 4px 12px;
-            border-radius: 6px;
-        }
-
-        /* Разделённые цветовые зоны мастерской */
-        .zone-block {
-            border-radius: 20px;
-            padding: 36px 32px;
-            margin-bottom: 36px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .zone-digital {
-            background: linear-gradient(145deg, #0e222e 0%, #102a38 100%);
-            border-color: rgba(78, 205, 196, 0.22);
-        }
-
-        .zone-craft {
-            background: linear-gradient(145deg, #211a16 0%, #2b211b 100%);
-            border-color: rgba(224, 159, 90, 0.25);
-        }
-
-        .zone-village {
-            background: linear-gradient(145deg, #13211b 0%, #192b22 100%);
-            border-color: rgba(127, 176, 105, 0.25);
-        }
-
-        .section-title {
-            font-family: Georgia, serif;
-            font-size: 1.7rem;
-            font-weight: normal;
-            margin-bottom: 8px;
-            color: #fff;
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 28px;
-            font-size: 0.98rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
-
-        .card {
-            background: rgba(11, 20, 26, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.2s ease;
-        }
-
-        .card:hover {
-            background: rgba(11, 20, 26, 0.8);
-            border-color: rgba(255, 255, 255, 0.18);
-            transform: translateY(-3px);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .app-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(78, 205, 196, 0.18), rgba(14, 34, 46, 0.9));
-            border: 1px solid rgba(78, 205, 196, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-            color: var(--accent-aurora);
-        }
-
-        .app-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .card-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent-aurora);
-            margin-bottom: 2px;
-        }
-
-        .zone-craft .card-label {
-            color: var(--accent-warm);
-        }
-
-        .zone-village .card-label {
-            color: var(--accent-forest);
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            color: #fff;
-            line-height: 1.25;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 18px;
-        }
-
-        .card-link {
-            display: inline-block;
-            text-decoration: none;
-            color: var(--accent-aurora);
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .zone-craft .card-link {
-            color: var(--accent-warm);
-        }
-
-        .zone-village .card-link {
-            color: var(--accent-forest);
-        }
-
-        .card-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Блок «То, что можно пощупать» + карусель готовых изделий */
-        .feature-box {
-            background: rgba(11, 20, 26, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 14px;
-            padding: 26px;
-            margin-bottom: 18px;
-        }
-
-        .feature-box:last-child {
-            margin-bottom: 0;
-        }
-
-        .feature-box h3 {
-            font-size: 1.35rem;
-            margin: 6px 0 12px;
-            color: #fff;
-        }
-
-        .feature-box p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 20px;
-        }
-
-        .carousel-wrapper {
-            position: relative;
-            margin-bottom: 22px;
-        }
-
-        .carousel-track {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            padding-bottom: 10px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(224, 159, 90, 0.4) rgba(255, 255, 255, 0.05);
-        }
-
-        .carousel-track::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .carousel-track::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 4px;
-        }
-
-        .carousel-track::-webkit-scrollbar-thumb {
-            background: rgba(224, 159, 90, 0.4);
-            border-radius: 4px;
-        }
-
-        .carousel-item {
-            flex: 0 0 220px;
-            height: 270px;
-            scroll-snap-align: start;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(224, 159, 90, 0.35);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 16px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .carousel-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            position: absolute;
-            inset: 0;
-        }
-
-        .carousel-caption {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            z-index: 1;
-        }
-
-        .carousel-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 8px;
-        }
-
-        .carousel-hint {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        .carousel-btns {
-            display: flex;
-            gap: 8px;
-        }
-
-        .carousel-btn {
-            background: rgba(224, 159, 90, 0.15);
-            border: 1px solid rgba(224, 159, 90, 0.35);
-            color: var(--accent-warm);
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(224, 159, 90, 0.3);
-        }
-
-        /* Блок избранных видеороликов */
-        .videos-divider {
-            margin-top: 28px;
-            padding-top: 24px;
-            border-top: 1px solid rgba(127, 176, 105, 0.18);
-        }
-
-        .videos-heading {
-            font-size: 1.05rem;
-            color: #fff;
-            margin-bottom: 16px;
-            font-weight: 500;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .video-card {
-            text-decoration: none;
-            background: rgba(11, 20, 26, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.2s ease;
-        }
-
-        .video-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(127, 176, 105, 0.45);
-        }
-
-        .video-thumb {
-            aspect-ratio: 16 / 9;
-            background: linear-gradient(135deg, #1b3127, #0f1c16);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .video-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .play-badge {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(11, 20, 26, 0.8);
-            border: 1px solid var(--accent-forest);
-            color: var(--accent-forest);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            position: absolute;
-        }
-
-        .video-info {
-            padding: 14px;
-        }
-
-        .video-title {
-            color: var(--text-main);
-            font-size: 0.92rem;
-            line-height: 1.4;
-            margin-bottom: 6px;
-        }
-
-        .video-meta {
-            color: var(--accent-forest);
-            font-size: 0.8rem;
-        }
-
-        footer {
-            margin-top: 72px;
-            padding-top: 44px;
-            border-top: 1px solid var(--border-subtle);
-            text-align: center;
-        }
-
-        blockquote {
-            font-family: Georgia, "Times New Roman", serif;
-            font-style: italic;
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            max-width: 720px;
-            margin: 0 auto 16px;
-            line-height: 1.75;
-        }
-
-        .quote-author {
-            font-size: 0.9rem;
-            color: var(--accent-warm);
-            margin-bottom: 32px;
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            color: rgba(147, 167, 181, 0.5);
-        }
-
-        @media (max-width: 640px) {
-            .container { padding: 40px 0 60px; }
-            .about-box {
-                flex-direction: column;
-                text-align: center;
-                padding: 24px 20px;
-            }
-            .author-photo-wrap {
-                width: 140px;
-                height: 140px;
-                border-radius: 50%;
-            }
-            .tags-row { justify-content: center; }
-            .zone-block, .feature-box { padding: 22px 18px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Берег Немаклая — пристанище на стыке ремёсел и кода</title>
+  <link rel="stylesheet" href="palette-legacy.css">
+  <link rel="stylesheet" href="core.css">
+  <style>
+    footer {padding: 2em 0 3em;}
+    footer blockquote {color:red;}
+    .strip { max-width: 100ch; margin: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+    .prose { max-width: 68ch; }
+    .badge { display: inline-block; padding: 0.25em 0.85em; border-radius: 999px; background: var(--tone-color); color: var(--sign-color); font-size: 0.85rem; }
+
+    /* Шапка */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: fit-content;
+      max-width: 100%;
+      margin: 2rem auto 0;
+      gap: 0.65rem;
+    }
+    .social-grid a {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.5em 1em; border-radius: 8px;
+      background: var(--tone-color); color: var(--sign-color);
+      font-weight: 700; font-size: 0.92rem; text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .app {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0.5em 1em; border-radius: 8px;
+      background: var(--tint-color); color: var(--sign-color);
+      font-weight: 700; font-size: 0.92rem; text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .social-grid a:hover { background: var(--haze-color); transform: translateY(-2px); }
+
+    /* Раздел 1: Автор */
+    .author-grid { display: grid; grid-template-columns: 160px 1fr; gap: 4ch; align-items: start; }
+    .author-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; background: var(--tone-color); }
+    .traits { list-style: none; padding: 0; margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .traits li { padding-left: 0.85rem; border-left: 3px solid var(--line-color); color: var(--hint-color); }
+
+    /* Раздел 2: Приложения (8 шт, по 4 в ряд) */
+    .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .app-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
+      padding: 1.5rem 1rem; border-radius: 16px;
+      background: var(--tint-color); color: var(--sign-color);
+      text-align: center; font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .app-tile:hover { transform: translateY(-3px); background: var(--tone-color); }
+    .app-icon { width: 44px; height: 44px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Раздел 3: Проекты и фотоальбом */
+    .project { margin-top: 3rem; }
+    .project:first-of-type { margin-top: 2rem; }
+    .project h3 { color: var(--sign-color); }
+    .project a { color: var(--sign-color); text-decoration: underline; text-underline-offset: 3px; }
+    .album-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+    .album-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; cursor: zoom-in; background: var(--tone-color); transition: transform 0.2s; }
+    .album-grid img:hover { transform: scale(1.02); }
+    .videos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .video-card { display: block; padding: 1.25rem; border-radius: 12px; background: var(--tint-color); color: var(--sign-color); font-weight: 700; text-decoration: none !important; transition: background 0.2s; }
+    .video-card:hover { background: var(--tone-color); }
+    .video-card span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--hint-color); margin-top: 0.35rem; }
+
+    /* Подвал */
+    footer blockquote { font-style: italic; color: var(--hint-color); }
+    footer .quote-author {color: var(--sign-color); margin-top:1em;}
+    footer cite { display: block; font-style: normal; font-weight: 700; color: var(--sign-color); margin-top: 1rem; }
+
+    /* Лайтбокс */
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(15, 16, 18, 0.92); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; }
+    .lb-btn { position: fixed; background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+    .lb-close { top: 1rem; right: 1rem; }
+    .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 720px) {
+      .social-grid, .apps-grid, .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .videos-grid { grid-template-columns: 1fr; }
+      .author-grid { grid-template-columns: 1fr; text-align: center; }
+      .author-photo { margin-inline: auto; }
+      .traits { align-items: center; }
+      .traits li { border-left: none; padding-left: 0; }
+    }
+    
+    .apps {background-color: var(--semi-color)}
+    .projects {background-color: var(--tint-color)}
+  </style>
 </head>
+
 <body>
-
-<div class="container">
-
-    <header>
-        <div class="badge">@shorewards • Пристанище</div>
-        <h1>Берег Немаклая</h1>
-        <p class="motto">
-            «Жизнь — это творчество, творчество — это эксперимент, а эксперимент — это когда не знаешь заранее, успех тебя ждёт или провал, но и тот, и другой результат может послужить пользе».
-        </p>
-        <div class="social-links">
-            <a href="https://t.me/shorewards" class="social-btn" target="_blank" rel="noopener">Telegram-блог</a>
-            <a href="https://vk.com/shorewards" class="social-btn" target="_blank" rel="noopener">Группа ВКонтакте</a>
-            <a href="https://youtube.com/@shorewards" class="social-btn" target="_blank" rel="noopener">YouTube-канал</a>
-        </div>
-    </header>
-
-    <!-- Блок об авторе с местом под фото -->
-    <div class="about-box">
-        <div class="author-photo-wrap">
-            <!-- Чтобы вставить фото, замените текст ниже на: <img src="author.jpg" alt="Николай Бутин"> -->
-            <span>Фото автора<br>(author.jpg)</span>
-        </div>
-        <div class="about-content">
-            <h2>Коротко о себе</h2>
-            <p>
-                Зовут Николай, фамилия Бутин, живу в сибирской деревне, держу небольшое хозяйство — огород, козы, мастерская-лаборатория на коленке и часто под открытым небом. Изучаю себя и окружающий мир, экспериментирую и изобретаю полезные штуки (об этом ниже). Приоритетные направления: самообеспечение и саморазвитие.
-            </p>
-            <div class="tags-row">
-                <span class="tag">По образованию — педагог</span>
-                <span class="tag">По увлечению — программист</span>
-                <span class="tag">По социотипу — предприниматель</span>
-                <span class="tag">По психотипу — стоик</span>
-            </div>
-        </div>
+  <header class="with-grow" data-mode="dark">
+    <div class="strip">
+      <span class="badge">Дико доброе место</span>
+      <h1>Берег Немаклая</h1>
+      <p class="motto">Жизнь — это творчество, творчество — это эксперимент, а эксперимент — это когда не знаешь заранее, успех тебя ждёт или провал, но и тот, и другой результат может послужить пользе.</p>
+      <nav class="social-grid">
+        <a href="https://t.me/shorewards">Блог в Тележке</a>
+        <a href="https://dzen.ru/shorewards">Статьи в Дзене</a>
+        <a href="https://www.youtube.com/@shorewards">Видео в Ютубе</a>
+        <a href="https://vk.ru/shorewards">Всё кучей в ВК</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Блок 1: Цифровые нетленки (сине-бирюзовый фон) -->
-    <section class="zone-block zone-digital">
-        <h2 class="section-title">Цифровые нетленки</h2>
-        <p class="section-subtitle">Авторские тренажёры и веб-приложения (PWA), которые работают прямо в браузере и на смартфоне.</p>
-        
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <div class="app-icon">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                        </div>
-                        <div>
-                            <div class="card-label">Английский язык</div>
-                            <h3>Матёрый Инглиш</h3>
-                        </div>
-                    </div>
-                    <p>Игровой тренажёр по методу «Лекси-Go». Собирайте живой английский по сюжету «Зова предков» Джека Лондона в трёх режимах.</p>
-                </div>
-                <a href="#" class="card-link">Открыть тренажёр →</a>
+  <main>
+    <section class="with-plan" data-mode="light">
+      <div class="strip">
+          <div class="author-grid">
+            <img src="author.jpg" alt="Николай Бутин" class="author-photo">
+            <div class="prose">
+              <h2>Коротко об авторе</h2>
+              <p>Зовут Николай, фамилия Бутин, живу в сибирской деревне, держу небольшое хозяйство — огород, козы, мастерская-лаборатория на коленке и часто под открытым небом. Изучаю себя и окружающий мир, экспериментирую, изобретаю. Приоритетные направления: самообеспечение и саморазвитие.</p>
+              <ul class="traits">
+                <li>По образованию — педагог</li>
+                <li>По увлечению — программист</li>
+                <li>По социотипу — предприниматель</li>
+                <li>По психотипу — стоик</li>
+              </ul>
             </div>
-
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <div class="app-icon">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                        </div>
-                        <div>
-                            <div class="card-label">Саморазвитие</div>
-                            <h3>Прогрессинатор</h3>
-                        </div>
-                    </div>
-                    <p>Инструмент для системного движения вперёд, отслеживания личных экспериментов и формирования полезных привычек.</p>
-                </div>
-                <a href="#" class="card-link">Запустить приложение →</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <div class="app-icon">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                        </div>
-                        <div>
-                            <div class="card-label">Психология</div>
-                            <h3>Погодавдометр</h3>
-                        </div>
-                    </div>
-                    <p>Навигатор по межличностной психологии: помогает лучше понимать атмосферу в общении и настраивать «погоду в доме».</p>
-                </div>
-                <a href="#" class="card-link">Открыть навигатор →</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <div class="app-icon">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-                        </div>
-                        <div>
-                            <div class="card-label">Арифметика и кругозор</div>
-                            <h3>Архимед против</h3>
-                        </div>
-                    </div>
-                    <p>Тренажёр устного счёта с познавательным компонентом — тренируйте скорость мысли и узнавайте любопытные факты.</p>
-                </div>
-                <a href="#" class="card-link">Тренировать счёт →</a>
-            </div>
-        </div>
+          </div>
+      </div>
     </section>
 
-    <!-- Блок 2: То, что можно пощупать (тёплый древесный фон) -->
-    <section class="zone-block zone-craft">
-        <h2 class="section-title">То, что можно пощупать</h2>
-        <p class="section-subtitle">Практичные вещи из физического мира: одежда, хозяйственные приспособления и технологии.</p>
-        
-        <div class="feature-box">
-            <div class="card-label">Одежда и выкройки</div>
-            <h3>Штаны Вездехода</h3>
-            <p>
-                Простые и продуманные выкройки повседневной одежды, которую можно сшить самостоятельно. Никакого лишнего пафоса — только удобство, надёжность и свобода движений. В планах — собрать весь накопленный опыт в книгу, а пока делюсь первыми выкройками и наработками.
-            </p>
-
-            <!-- Карусель фотографий готовых изделий -->
-            <div class="carousel-wrapper">
-                <div class="carousel-track" id="craftCarousel">
-                    <div class="carousel-item">
-                        <!-- Замените span на: <img src="pants-1.jpg" alt="Штаны Вездехода — модель 1"> -->
-                        <span class="carousel-caption">Фото изделия 1<br>(pants-1.jpg)</span>
-                    </div>
-                    <div class="carousel-item">
-                        <!-- Замените span на: <img src="pants-2.jpg" alt="Детали кроя и карманы"> -->
-                        <span class="carousel-caption">Фото изделия 2<br>(pants-2.jpg)</span>
-                    </div>
-                    <div class="carousel-item">
-                        <!-- Замените span на: <img src="pants-3.jpg" alt="Проверка в деле"> -->
-                        <span class="carousel-caption">Фото изделия 3<br>(pants-3.jpg)</span>
-                    </div>
-                    <div class="carousel-item">
-                        <!-- Замените span на: <img src="pants-4.jpg" alt="Выкройка и раскрой"> -->
-                        <span class="carousel-caption">Фото изделия 4<br>(pants-4.jpg)</span>
-                    </div>
-                </div>
-                <div class="carousel-controls">
-                    <span class="carousel-hint">Листайте фото готовых изделий →</span>
-                    <div class="carousel-btns">
-                        <button type="button" class="carousel-btn" onclick="scrollCraft(-234)" aria-label="Назад">←</button>
-                        <button type="button" class="carousel-btn" onclick="scrollCraft(234)" aria-label="Вперёд">→</button>
-                    </div>
-                </div>
-            </div>
-
-            <a href="https://vk.com/shorewards" class="card-link" target="_blank" rel="noopener">Смотреть выкройки в группе ВК →</a>
+    <section class="with-keep apps" data-mode="light">
+      <div class="strip">
+        <div class="prose">
+          <h2>Цифровые нетленки</h2>
+          <p>Авторские, оригинальные и полезные веб-приложения для самообразования, самопознания и саморазвития. Все приложения работают прямо в браузере — без скачивания, без оплаты и без регистрации.</p>
         </div>
-
-        <div class="feature-box">
-            <div class="card-label">Инженерные находки и быт</div>
-            <h3>Приспособления, усовершенствования и технологии</h3>
-            <p>
-                Нестандартные решения для мастерской, огорода и строительства: самодельные инструменты, упрощённые технологии постройки и всякие хитрые штуки, которые экономят силы и время в деревне.
-            </p>
-            <a href="https://t.me/shorewards" class="card-link" target="_blank" rel="noopener">Смотреть наработки в Telegram-блоге →</a>
+        <div class="apps-grid">
+          <a href="https://progressinator.web.app" class="app"><span></span><b>Прогрессинатор</b></a>
+          <a href="https://pogodavdometer.web.app" class="app"><span></span><b>Pogodavdometer</b></a>
+          <a href="https://vk.ru/walkingpuzzles" class="app"><span></span><b>Люди как пазлы</b></a>
+          <a href="https://vk.ru/antimatriks" class="app"><span></span><b>Архимед против</b></a>
+          <a href="https://vk.ru/lexigo3" class="app"><span></span><b>Бедовый Инглиш</b></a>
+          <a href="https://vk.ru/lexigo2" class="app"><span></span><b>Упрямый Инглиш</b></a>
+          <a href="https://vk.ru/lexigo" class="app"><span></span><b>Опасный Инглиш</b></a>
         </div>
+      </div>
     </section>
 
-    <!-- Блок 3: Простая сельская жизнь + витрина видео (природный зелёный фон) -->
-    <section class="zone-block zone-village">
-        <h2 class="section-title">Простая сельская жизнь</h2>
-        <p class="section-subtitle">Заметки с земли, хозяйственные эксперименты, самоделки и радости загородного быта.</p>
-        
-        <div class="grid">
-            <div class="card">
-                <div>
-                    <div class="card-label">Бортовой журнал</div>
-                    <h3>Telegram-блог @shorewards</h3>
-                    <p>Короткие заметки из сибирской деревни: огород, козы, стоические размышления и закулисье создания всех проектов.</p>
-                </div>
-                <a href="https://t.me/shorewards" class="card-link" target="_blank" rel="noopener">Читать заметки →</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <div class="card-label">Видеоархив и эксперименты</div>
-                    <h3>YouTube «Берег Немаклая»</h3>
-                    <p>Видео о жизни на природе, самообеспечении, поделках для дома и простых радостях без городской суеты.</p>
-                </div>
-                <a href="https://youtube.com/@shorewards" class="card-link" target="_blank" rel="noopener">Открыть канал →</a>
-            </div>
+    <section class="with-grow projects" data-mode="light">
+      <div class="strip">
+        <div class="prose">
+          <h2>Штаны Вездехода</h2>
+          <p>Мой рукодельный бренд повседневной одежды с сибирским характером для дела и отдыха, которую можно сшить самостоятельно. Никакого пафоса — только простота, удобство, надёжность и свобода движений. Фото, схемы выкроек, а также возможность заказать готовое изделие, сшитое моими руками по вашим размерам — <a href="https://vk.ru/shtanishki">в специальной группе Вконтакте</a>.</p>
+          <h2>Я и другие «я»</h2>
+          <p>В этом проекте я только лишь подмастерье, однако и мне он кажется очень значимым и увлекательным. Всем, кому интересно познавать непознанное в себе и открывать сокрытое во взаимодействиях с другими: актуальная прикладная психология, исследование психотипов и социотипов, моделирование личности и отношений — <a href="https://vk.ru/psihosocionika">психосоционика</a>.</p>
+          <h2>Моя жизнь на земле</h2>
+          <p>Босяцкие технологии и лайфхаки. Философские и художественные зарисовки о природе и человеке. О моих экспериментах и приключениях в огородничестве, козоводстве, строительстве, домоводстве, кулинарии и поиске смыслов можно узнать из коротких заметок, публикуемых <a href="https://t.me/shorewards">в Телеграме</a> и <a href="https://vk.ru/shorewards">Вконтакте</a>, более серьёзных статей <a href="https://dzen.ru/shorewards">в Дзене</a> и роликов <a href="https://www.youtube.com/@shorewards">на YouTube</a>.</p>
         </div>
-
-        <!-- Три выборочных видеоролика с канала -->
-        <div class="videos-divider">
-            <div class="videos-heading">Избранные выпуски с канала «Берег Немаклая»</div>
-            <div class="video-grid">
-                <a href="https://youtube.com/@shorewards" class="video-card" target="_blank" rel="noopener">
-                    <div class="video-thumb">
-                        <div class="play-badge">▶</div>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-title">Выпуск 1: Деревенские будни, хозяйство и простые радости</div>
-                        <div class="video-meta">Смотреть на YouTube →</div>
-                    </div>
-                </a>
-
-                <a href="https://youtube.com/@shorewards" class="video-card" target="_blank" rel="noopener">
-                    <div class="video-thumb">
-                        <div class="play-badge">▶</div>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-title">Выпуск 2: Поделки и полезные самоделки для мастерской</div>
-                        <div class="video-meta">Смотреть на YouTube →</div>
-                    </div>
-                </a>
-
-                <a href="https://youtube.com/@shorewards" class="video-card" target="_blank" rel="noopener">
-                    <div class="video-thumb">
-                        <div class="play-badge">▶</div>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-title">Выпуск 3: Эксперименты на земле и автономный быт</div>
-                        <div class="video-meta">Смотреть на YouTube →</div>
-                    </div>
-                </a>
-            </div>
-        </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
+  <footer class="with-calm" data-mode="dark">
+    <div class="strip">
+        <div class="prose">
         <blockquote>
             «Каждый должен что-то оставить после себя. Сына, написанную тобой книгу, или картину, выстроенный дом, или хотя бы возведённую из кирпича стену, или сшитую тобой пару башмаков, или сад, посаженный твоими руками. Что-то, чего при жизни касались твои пальцы, в чём после смерти найдёт прибежище твоя душа. Люди будут смотреть на взращенное тобою дерево или цветок, и в эту минуту ты будешь жив».
         </blockquote>
-        <div class="quote-author">— Рэй Брэдбери, «451° по Фаренгейту»</div>
-        <div class="copyright">© Берег Немаклая • shorewards.ru</div>
-    </footer>
-
-</div>
+        <div class="quote-author with-care">Рэй Брэдбери, «451° по Фаренгейту»</div>
+        </div>
+    </div>
+  </footer>
 
 <script>
-    function scrollCraft(offset) {
-        const track = document.getElementById('craftCarousel');
-        if (track) {
-            track.scrollBy({ left: offset, behavior: 'smooth' });
-        }
+document.querySelectorAll('p, h1, h2, h3, h4, blockquote, li').forEach(el => {
+  // Пропускаем блоки кода, если они встречаются внутри списков или абзацев
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement.closest('code, pre')
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT;
     }
+  });
+
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
+  nodes.forEach((node, idx) => {
+    let text = node.nodeValue;
+
+    // 1. Неразрывный пробел перед длинным тире
+    text = text.replace(/\s+—/g, '\u00A0—');
+
+    // 2. Частицы «бы, б, ли, ль, же, ж» привязываем к предыдущему слову
+    text = text.replace(
+      /([а-яёА-ЯЁ0-9»”)])\s+(бы|б|ли|ль|же|ж)(?=$|[\s\u00A0.,!?;:»”)—])/gi,
+      '$1\u00A0$2'
+    );
+
+    // 3. Короткие предлоги/союзы (1–3 буквы) + повторный проход для цепочек («и в том»)
+    text = text.replace(/(^|[\s\u00A0(>«„])([а-яёА-ЯЁ]{1,3})\s+(?=[а-яёА-ЯЁ0-9«„(])/g, '$1$2\u00A0');
+    text = text.replace(/(\u00A0)([а-яёА-ЯЁ]{1,3})\s+(?=[а-яёА-ЯЁ0-9«„(])/g, '$1$2\u00A0');
+
+    // 4. Стык с соседним вложенным тегом (например: «в <a href="...">Блоге</a>»)
+    const next = nodes[idx + 1];
+    if (next && /^[а-яёА-ЯЁa-zA-Z0-9«„(]/.test(next.nodeValue)) {
+      text = text.replace(/(^|[\s\u00A0(>«„])([а-яёА-ЯЁ]{1,3})\s+$/, '$1$2\u00A0');
+    }
+
+    node.nodeValue = text;
+  });
+});
+
 </script>
 
 </body>

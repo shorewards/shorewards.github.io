@@ -1,0 +1,255 @@
+/* ==========================================================================
+   БАЗОВЫЙ СТАРТОВЫЙ ШАБЛОН (Reset + Шрифты PT + Палитра Gemini)
+   Для проектов «Берега Немаклая» (@shorewards)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ЛОКАЛЬНОЕ ПОДКЛЮЧЕНИЕ ШРИФТОВ (PT Sans & PT Mono)
+   Положите файлы .woff2 в папку fonts/ рядом с CSS или скорректируйте путь
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/pt-sans-v18-cyrillic_latin-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/pt-sans-v18-cyrillic_latin-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/pt-sans-v18-cyrillic_latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+}
+
+:root {
+  /* Шрифтовые стеки */
+  --sans: 'PT Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   4. МЯГКИЙ СБРОС БРАУЗЕРОВ И ТИПОГРАФИКА ПОД PT SANS
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  background-color: var(--blank);
+  color: var(--text-color);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--blank);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sign-color);
+  overflow-wrap: break-word;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--sign-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--bold-color);
+  background: var(--haze-color);
+  ---padding: 0px 8px 0.1em;
+  border-radius: 4px;
+  ---margin: 0px -8px;
+}
+
+pre, code, kbd, samp, .mono {
+  font-family: var(--mono);
+  font-size: 0.86em; /* выравнивает высоту строчных букв с PT Sans */
+  letter-spacing: -0.02em; /* слегка уплотняет широкие символы внутри строки */
+  color: var(--code-color);
+}
+
+pre {
+  line-height: 1.5; /* комфортный интервал между строками кода */
+  overflow-x: auto; /* горизонтальная прокрутка, чтобы длинные строки не ломали экран */
+  padding: 1em 1.25em;
+  border-radius: 10px;
+  background-color: var(--tint-color);
+  border: 1px solid var(--tone-color);
+}
+
+pre code {
+  font-size: 1em; /* сбрасываем уменьшение 0.86em внутри <pre>, чтобы размер не уменьшился дважды */
+  letter-spacing: inherit; /* наследует -0.02em от pre без повторного сдвига */
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[class], ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4vw + 0.8rem, 2.65rem); /* от ~31px на телефоне до ~45px на десктопе */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.5vw + 0.7rem, 1.9rem); /* от ~25px до ~32px */
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 1.2vw + 0.85rem, 1.35rem); /* от ~20px до ~23px */
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: 1.06rem; /* ~18px — чуть крупнее основного текста, выделяется за счёт жирности 700 */
+  line-height: 1.35;
+}
+
+/* Для заголовков — равномерная длина всех строк */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Для обычных абзацев и пунктов списков — защита от одинокого слова в последней строке */
+p, li {
+  text-wrap: pretty;
+  __hyphens: auto;
+}
+
+/* Базовый ритм абзацев и списков (100% совместимость без :where) */
+p + p,
+p + ul,
+p + ol,
+ul + p,
+ol + p {
+  margin-top: 0.9em;
+}
+
+/* Отступы НАД заголовками */
+p + h2,
+ul + h2,
+ol + h2,
+blockquote + h2 {
+  margin-top: 2.4em;
+}
+
+p + h3,
+ul + h3,
+ol + h3,
+blockquote + h3 {
+  margin-top: 1.6em;
+}
+
+/* Отступы ПОД заголовками */
+h1 + p {
+  margin-top: 0.65em;
+}
+
+h2 + p {
+  margin-top: 0.45em;
+}
+
+h3 + p,
+h4 + p {
+  margin-top: 0.4em;
+}
+
+
+
+
+
+
+header {
+  text-align: center;
+}
+
+header, section {
+  background: var(--aura-color);
+  color: var(--text-color);
+  padding: 2em 0em;
+}
+
+.content {
+  max-width: 99ch;
+  margin: auto;
+  padding-inline: 1rem;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.social-btn {
+ background: var(--coal);
+ border: 1px solid var(--tone-color);
+ padding: 0px 8px;
+}
+
+.grid-4 {
+  display: grid;
+  /* 4 колонки одинаковой ширины */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Контейнер сжимается по ширине самого широкого элемента × 4, не растягиваясь на 100% */
+  width: fit-content;
+  max-width: 100%;
+  gap: 8px;
+}
+
+/* Когда 4 колонки перестают помещаться, перестраиваем строго в сетку 2 на 2 */
+@media (max-width: 680px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
