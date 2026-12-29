@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор выкроек</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      color: #111;
+      background: #fff;
+    }
+    .header-block {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      font-weight: 600;
+      margin: 1em 0 0.5em 0;
+      font-weight: normal;
+      text-align: center;
+    }
+    .toolbar {
+      -display: flex;
+      -align-items: center;
+      -gap: 10px;
+      -flex-wrap: wrap;
+      text-align: center;
+      margin-bottom: 3em;
+    }
+    select.pattern-select {
+      height: 24px;
+      padding: 0 24px 0 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #111;
+      background-color: #fff;
+      border: 1px solid #888;
+      border-radius: 4px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 8px 5px;
+    }
+    select.pattern-select:focus {
+      outline: 1px solid #111;
+      border-color: #111;
+    }
+    .action-btn {
+      height: 24px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #111;
+      background: #fff;
+      border: 1px solid #888;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      background: #f5f5f5;
+      border-color: #111;
+    }
+    .layout {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 32px;
+      margin: auto;
+      max-width: 800px;
+    }
+    table {
+      border-collapse: collapse;
+      width: auto;
+    }
+    td {
+      padding: 2px 0;
+      vertical-align: middle;
+      border: none;
+    }
+    tr.section-header td {
+      font-weight: 600;
+      padding-top: 16px;
+    }
+    tr.section-header input[disabled] {
+      opacity: 0;
+    }
+    tr.section-header:first-child td {
+      padding-top: 0;
+    }
+    tr.spacer td {
+      height: 6px;
+    }
+    td.label {
+      white-space: nowrap;
+      padding-right: 16px;
+    }
+    td.value {
+      text-align: right;
+    }
+    input[type="text"] {
+      width: 64px;
+      height: 24px;
+      padding: 2px 6px;
+      font-size: 14px;
+      font-family: inherit;
+      text-align: right;
+      border: 1px solid #888;
+      border-radius: 4px;
+      background: #fff;
+      color: #111;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    input[type="text"]:focus {
+      outline: 1px solid #111;
+      border-color: #111;
+    }
+    input[type="text"].invalid {
+      border-color: #d93025;
+      background: #fce8e6;
+      color: #b31412;
+    }
+    input[type="text"].invalid:focus {
+      outline: 1px solid #d93025;
+      border-color: #d93025;
+    }
+    input[type="text"]:disabled {
+      background: #fff;
+      border: 1px solid #d0d0d0;
+      color: #111;
+      cursor: default;
+      opacity: 1;
+    }
+    .diagram-box {
+      max-width: 640px;
+      width: 100%;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-placeholder {
+      width: 100%;
+      aspect-ratio: 600 / 660;
+      border: 1px dashed #999;
+      background: #fafafa;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .layout {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      body {
+        font-size: 15px;
+      }
+      select.pattern-select {
+        height: 36px;
+        padding: 0 30px 0 10px;
+        font-size: 16px;
+        background-position: right 10px center;
+      }
+      .action-btn {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+      td {
+        padding: 3px 0;
+      }
+      input[type="text"] {
+        width: 74px;
+        height: 36px;
+        font-size: 16px;
+        padding: 4px 8px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+      table {
+        width: 100%;
+      }
+      td.label {
+        white-space: normal;
+        padding-right: 12px;
+        line-height: 1.25;
+      }
+    }
+
+    /* =========================================================
+       СТИЛИ ДЛЯ ПЕЧАТИ (@media print)
+       Настраивайте отступы страницы, размеры таблицы и схемы здесь
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        font-size: 12pt;
+        background: #fff;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .header-block {
+        margin-bottom: 12pt;
+      }
+
+      h1 {
+        font-size: 16pt;
+        margin: 0;
+      }
+
+      /* Скрываем кнопки управления (Сбросить, Печать) при печати */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Отображаем выбранный пункт select аккуратно без стрелки, как подзаголовок */
+      select.pattern-select {
+        border: none;
+        background: none;
+        padding: 0;
+        margin-top: 4pt;
+        height: auto;
+        font-size: 13pt;
+        font-weight: 600;
+        color: #000;
+      }
+
+      /* Расположение таблицы и схемы на листе А4 */
+      .layout {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20pt;
+      }
+
+      table {
+        width: auto;
+        break-inside: avoid;
+      }
+
+      td {
+        padding: 2pt 0;
+      }
+
+      td.label {
+        white-space: nowrap;
+        padding-right: 10pt;
+      }
+
+      input[type="text"],
+      input[type="text"]:disabled {
+        width: 54pt;
+        height: 20pt;
+        font-size: 11pt;
+        padding: 1pt 4pt;
+        border: 1px solid #666;
+        background: #fff;
+        color: #000;
+      }
+
+      .diagram-box {
+        max-width: 320pt;
+        width: 100%;
+        break-inside: avoid;
+      }
+    }
+    
+.toolbar {
+}
+
+.toolbar div {
+max-width: 440px;
+min-width: 0px;
+display: grid;
+grid-template-columns: 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr 0.11fr;
+margin: auto;
+margin-bottom: 1em;
+height: 48px;
+}
+.toolbar div a{
+background: url(icons/scale.png) bottom center no-repeat;
+background-size: 100%;
+opacity: 0.1;
+}
+.toolbar div a[onclick]{
+cursor: pointer;
+opacity: 0.9;
+}
+
+.toolbar div a img{
+width: 100%;
+}
+  </style>
+</head>
+<body>
+  <div class="header-block">
+    <a href="index.html">Берег Немаклая</a>
+    <h1>Калькулятор выкроек</h1>
+    <div class="toolbar">
+      <div>
+        <a onclick="location.hash = 'pants'"><img src="icons/pants.png"/></a>
+        <a><img src="icons/hat.png"/></a>
+        <a><img src="icons/mittens.png"/></a>
+        <a><img src="icons/turtleneck.png"/></a>
+        <a><img src="icons/shorts.png"/></a>
+        <a><img src="icons/underpants.png"/></a>
+        <a><img src="icons/tunic.png"/></a>
+        <a><img src="icons/shirt.png"/></a>
+        <a><img src="icons/sweatshirt.png"/></a>
+        <a><img src="icons/vest.png"/></a>
+        <a><img src="icons/jacket.png"/></a>
+      </div>
+      <select class="pattern-select" id="patternSelect" aria-label="Выбор выкройки">
+        <option value="pants">Штаны Вездехода</option>
+        <option value="shorts" disabled>Бермуды (скоро)</option>
+        <option value="shorts" disabled>Туника (скоро)</option>
+        <option value="shorts" disabled>Рубаха (скоро)</option>
+        <option value="shorts" disabled>Водолазка (скоро)</option>
+        <option value="shorts" disabled>Штормовка (скоро)</option>
+        <option value="shorts" disabled>Толстовка (скоро)</option>
+        <option value="shorts" disabled>Жилетка (скоро)</option>
+        <option value="shorts" disabled>Шапка (скоро)</option>
+        <option value="shorts" disabled>Руковицы (скоро)</option>
+      </select>
+      <!--button type="button" class="action-btn no-print" id="resetBtn">Сбросить</button-->
+      <!--button type="button" class="action-btn no-print" id="printBtn">Печать</button-->
+    </div>
+  </div>
+
+  <div class="layout">
+    <table id="calcTable"></table>
+    <div class="diagram-box" id="diagramBox"></div>
+  </div>
+
+  <template id="pants-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="548.182" viewBox="0 0 158.75 145.04">
+  <defs>
+    <marker id="a" orient="auto" refX="0" refY="0" style="overflow:visible">
+      <path d="M0 5.65v-11.3" style="fill:none;fill-opacity:.75;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt" transform="scale(.8)"/>
+    </marker>
+    <marker id="b" orient="auto" refX="0" refY="0" style="overflow:visible">
+      <path d="M0 5.65v-11.3" style="fill:none;fill-opacity:.75;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt" transform="scale(.8)"/>
+    </marker>
+  </defs>
+  <path d="M155.136-15.647h158.328v144.606H155.136Z" style="fill:#fff;fill-opacity:.5;stroke:#fff;stroke-width:.422275;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;paint-order:fill markers stroke" transform="translate(-154.925 15.87)"/>
+  <path d="M168.972 109.959h55.942v18.999h-55.942z" style="fill:#ad7fa8;fill-opacity:.25;stroke:#000;stroke-width:.422207;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;paint-order:markers fill stroke" transform="translate(-154.925 15.87)"/>
+  <path d="m168.972 109.96-.276-3.695h56.494l-.276 3.694z" style="fill:#4e9a06;fill-opacity:.25;stroke:none;stroke-width:.369442px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="m168.972-15.647 55.942 4.222V3.352l5.278 14.777h1.583l-6.86 91.83h-55.943l-6.861-91.83h1.583l5.278-19zM246.025-11.425V3.352l-5.278 14.777h-1.583l6.86 91.83h55.943l6.861-91.83h-1.583l-5.278-19v-14.776l-50.563 3.816" style="fill:#4e9a06;fill-opacity:.25;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M164.222-15.647h4.75M166.86-.87h2.112M155.136-15.647h9.086M155.136 109.96h13.836M155.136 128.959h13.836" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <text xml:space="preserve" x="194.251" y="127.775" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.279272" transform="translate(-154.925 15.87)"><tspan x="194.251" y="127.775" style="stroke-width:.279272">#3</tspan></text>
+  <text xml:space="preserve" x="232.751" y="127.775" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.279272" transform="translate(-154.925 15.87)"><tspan x="232.751" y="127.775" style="stroke-width:.279272">#7</tspan></text>
+  <text xml:space="preserve" x="195.347" y="120.237" style="font-size:3.72364px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="translate(-154.925 15.87)"><tspan x="195.347" y="120.237" style="font-size:3.72364px;text-align:center;text-anchor:middle;stroke-width:.279272">карман</tspan></text>
+  <text xml:space="preserve" x="-3.987" y="159.35" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="-3.987" y="159.35" style="stroke-width:.279272">#4</tspan></text>
+  <text xml:space="preserve" x="-64.06" y="159.35" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="-64.06" y="159.35" style="text-align:center;text-anchor:middle;stroke-width:.279272">#1 − #4</tspan></text>
+  <text xml:space="preserve" x="-122.207" y="159.421" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="-122.207" y="159.421" style="stroke-width:.279272">#9</tspan></text>
+  <text xml:space="preserve" x="5.513" y="167.788" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="5.513" y="167.788" style="stroke-width:.279272">#5</tspan></text>
+  <path d="M168.972-8.259v-7.388l55.942 4.222v7.388z" style="fill:#4e9a06;fill-opacity:.25;stroke:none;stroke-width:.279272px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:.2" transform="translate(-154.925 15.87)"/>
+  <path d="m235.47 18.13-10.556-33.777h1.633c-.001 1.749 3.937 3.167 8.796 3.167 4.858 0 8.796-1.418 8.796-3.167h1.886zM235.47 76.183l-10.556 33.776h1.632c0-1.749 3.938-3.167 8.797-3.166 4.858 0 8.796 1.418 8.796 3.166h1.886z" style="fill:#729fcf;fill-opacity:.25;stroke:#000;stroke-width:.445047;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <text xml:space="preserve" x="-1412.974" y="163.07" style="font-size:4.23333px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;stroke-width:.264583" transform="rotate(-45 -897.251 -1752.838)scale(1.05552)"><tspan x="-1412.974" y="163.07" style="stroke-width:.264583">#8</tspan></text>
+  <path d="M-885.467 1119.683v2M-885.467 1117.683v2M-885.467 1119.683h2M-887.467 1119.683h2" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="translate(976.645 -1147.847)scale(1.05552)"/>
+  <path d="m-911.967 1101.683 53 4" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.8,.8;stroke-dashoffset:0;stroke-opacity:1" transform="translate(976.645 -1147.847)scale(1.05552)"/>
+  <path d="m-865.169 1103.927 2.381.18" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="translate(976.645 -1147.847)scale(1.05552)"/>
+  <path d="m-885.466 1119.682 10.607-10.607" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.8,.8;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#a)" transform="translate(976.645 -1147.847)scale(1.05552)"/>
+  <path d="M-885.467 1119.683v2M-885.467 1117.683v2M-885.467 1119.683h2M-887.467 1119.683h2" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="matrix(-1.05552 0 0 1.05552 -815.556 -1147.847)"/>
+  <path d="m-911.967 1101.683 53 4" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.8,.8;stroke-dashoffset:0;stroke-opacity:1" transform="matrix(-1.05552 0 0 1.05552 -815.556 -1147.847)"/>
+  <path d="m-865.169 1103.927 2.381.18" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="matrix(-1.05552 0 0 1.05552 -815.556 -1147.847)"/>
+  <path d="m-885.466 1119.682 10.607-10.607" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.8,.8;stroke-dashoffset:0;stroke-opacity:1;marker-end:url(#b)" transform="matrix(-1.05552 0 0 1.05552 -815.556 -1147.847)"/>
+  <text xml:space="preserve" x="179.583" y="22.415" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="translate(-154.925 15.87)"><tspan x="179.583" y="22.415" style="text-align:center;text-anchor:middle;stroke-width:.279272">#2/2</tspan></text>
+  <text xml:space="preserve" x="214.415" y="22.415" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="translate(-154.925 15.87)"><tspan x="214.415" y="22.415" style="text-align:center;text-anchor:middle;stroke-width:.279272">#2/2</tspan></text>
+  <text xml:space="preserve" x="6.152" y="250.252" style="font-size:4.46836px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="6.152" y="250.252" style="text-align:center;text-anchor:middle;stroke-width:.279272">#5 + #6</tspan></text>
+  <path d="M246.025-15.647h2.11" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M220.692 112.598v13.722M221.748 111.543l-1.056 1.055-1.055-1.055M221.748 127.375l-1.056-1.055-1.055 1.055" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M219.637 111.543v15.832M221.748 111.543v15.832" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.844415,.844415;stroke-dashoffset:.0844415;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M219.637 111.543h2.11M219.637 127.375h2.11" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.844415,.844415;stroke-dashoffset:.211104;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M-301.967 109.959h55.942v18.999h-55.942z" style="fill:#ad7fa8;fill-opacity:.25;stroke:#000;stroke-width:.422207;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;paint-order:markers fill stroke" transform="matrix(-1 0 0 1 -154.925 15.87)"/>
+  <path d="M250.247 112.598v13.722M249.191 111.543l1.056 1.055 1.055-1.055M249.191 127.375l1.056-1.055 1.055 1.055" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M251.302 111.543v15.832M249.191 111.543v15.832" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.844415,.844415;stroke-dashoffset:.0844415;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M251.302 111.543h-2.11M251.302 127.375h-2.11" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:.844415,.844415;stroke-dashoffset:.211104;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <text xml:space="preserve" x="-95.337" y="236.57" style="font-size:3.72364px;line-height:1.25;font-family:Ubuntu;-inkscape-font-specification:Ubuntu;text-align:center;text-anchor:middle;stroke-width:.279272" transform="rotate(-90 -69.528 85.397)"><tspan x="-95.337" y="236.57" style="font-size:3.72364px;text-align:center;text-anchor:middle;stroke-width:.279272">ластовица</tspan></text>
+  <path d="M162.111 18.13h-6.975" style="fill:none;stroke:#000;stroke-width:.422207;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="translate(-154.925 15.87)"/>
+  <path d="M202.478 347.642v2M202.478 345.642v2M202.478 347.642h2M200.478 347.642h2" style="fill:none;stroke:#000;stroke-width:.4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" transform="translate(-133.174 -332.944)scale(1.05552)"/>
+</svg>
+  </template>
+
+  <template id="shorts-diagram">
+    <!-- Заглушка для схемы шорт: замените этот блок на <img src="ваша_картинка.png" alt="Схема раскроя шорт"> -->
+    <div class="diagram-placeholder">
+      Место для схемы раскроя шорт
+    </div>
+  </template>
+
+  <script>
+    const PATTERNS = {
+      pants: {
+        sections: [
+          {
+            title: 'Свойства ткани',
+            inputs: [
+              { id: 'uv', label: 'УВ — усадка по высоте', default: '1', allowZero: false },
+              { id: 'ush', label: 'УШ — усадка по ширине', default: '1', allowZero: false }
+            ]
+          },
+          {
+            title: 'Параметры изделия',
+            inputs: [
+              { id: 'ob', label: 'ОБ — обхват бедер', default: '100', allowZero: false },
+              { id: 'dp', label: 'ДП — мерка пояс-пол', default: '100', allowZero: false },
+              { id: 'shp', label: 'ШП — ширина пояса', default: '7', allowZero: true },
+              { id: 'psh', label: 'ПШ — припуск на шов', default: '1.5', allowZero: true }
+            ]
+          }
+        ],
+        outputs: [
+          { id: 'r1', label: '#1 = УВ×ДП+#5+#6+ПШ×2' },
+          { id: 'r2', label: '#2 = УШ×ОБ×0,65+ПШ×2' },
+          { id: 'r3', label: '#3 = УШ×ОБ×0,5+ПШ×2' },
+          { id: 'r4', label: '#4 = (#5×2+#6×13−#7)×0.45' },
+          { id: 'r5', label: '#5 = УВ×2ШП' },
+          { id: 'r6', label: '#6 = УВ×ОБ×0,05' },
+          { id: 'r7', label: '#7 = УШ×ОБ×0,2' },
+          { id: 'r8', label: '#8 = ОБ×0,15' },
+          { id: 'r9', label: '#9 = #8+ПШ×2' },
+          { id: 'elastic', label: 'Длина резинки = ОБ×1.35' },
+          { id: 'cord', label: 'Длина шнурка = ОБ×2+35' }
+        ],
+        compute(v) {
+          const r5 = Math.round(v.uv * v.shp * 2);
+          const r6 = Math.round(v.uv * v.ob * 0.05);
+          const r7 = Math.round(v.ush * v.ob * 0.2);
+          const r8 = Math.round(v.ob * 0.15);
+
+          const r1 = Math.round(v.uv * v.dp + r5 + r6 + v.psh * 2);
+          const r2 = Math.round(v.ush * v.ob * 0.65 + 2 * v.psh);
+          const r3 = Math.round(v.ush * v.ob * 0.5 + v.psh * 2);
+          const r4 = Math.round(0.45 * (r6 * 13 + r5 * 2 - r7));
+          const r9 = Math.round(r8 + 2 * v.psh);
+
+          const elastic = Math.round(v.ob * 1.35);
+          const cord = Math.round(v.ob * 2 + 35);
+
+          return { r1, r2, r3, r4, r5, r6, r7, r8, r9, elastic, cord };
+        },
+        diagramTemplateId: 'pants-diagram'
+      },
+
+      shorts: {
+        sections: [
+          {
+            title: 'Свойства ткани',
+            inputs: [
+              { id: 'uv', label: 'УВ — усадка по высоте', default: '1', allowZero: false },
+              { id: 'ush', label: 'УШ — усадка по ширине', default: '1', allowZero: false }
+            ]
+          },
+          {
+            title: 'Параметры изделия',
+            inputs: [
+              { id: 'ob', label: 'ОБ — обхват бедер', default: '96', allowZero: false },
+              { id: 'pp', label: 'ПП — длина от пояса до пола (или ОБ)', default: '96', allowZero: false },
+              { id: 'os', label: 'ОС — обхват сидения (или 0,64 * ОБ)', default: '59', allowZero: false },
+              { id: 'pk', label: 'ПК — длина от пояса до колен (или 0,5 * ПП)', default: '48', allowZero: false },
+              { id: 'shp', label: 'ШП — ширина пояса', default: '7', allowZero: true },
+              { id: 'psh', label: 'ПШ — припуск на шов', default: '1.5', allowZero: true }
+            ]
+          }
+        ],
+        outputs: [
+          { id: 'r1', label: '#1 = УВ * ПК + #5 + #6 * 0,5 + ПШ' },
+          { id: 'r2', label: '#2 = УШ * ОБ * 0,63 + ПШ * 2' },
+          { id: 'r3', label: '#3 = УШ * ОБ * 0,5 + ПШ * 2' },
+          { id: 'r4', label: '#4 = 0.45 * (УВ * ОС + #5 * 2 - #7)' },
+          { id: 'r5', label: '#5 = УВ * ШП * 2' },
+          { id: 'r6', label: '#6 = УВ * ОБ * 0,04' },
+          { id: 'r7', label: '#7 = УШ * ОБ * 0,2' },
+          { id: 'r8', label: '#8 = ОБ * 0,15' },
+          { id: 'r9', label: '#9 = #8 + ПШ * 2' }
+        ],
+        compute(v) {
+          const fmt = n => Math.round(n * 100) / 100;
+
+          const r5 = v.uv * v.shp * 2;
+          const r6 = v.uv * v.ob * 0.04;
+          const r7 = v.ush * v.ob * 0.2;
+          const r8 = v.ob * 0.15;
+
+          const r1 = v.uv * v.pk + r5 + r6 * 0.5 + v.psh;
+          const r2 = v.ush * v.ob * 0.63 + 2 * v.psh;
+          const r3 = v.ush * v.ob * 0.5 + v.psh * 2;
+          const r4 = 0.45 * (v.uv * v.os + r5 * 2 - r7);
+          const r9 = r8 + 2 * v.psh;
+
+          return {
+            r1: fmt(r1),
+            r2: fmt(r2),
+            r3: fmt(r3),
+            r4: fmt(r4),
+            r5: fmt(r5),
+            r6: fmt(r6),
+            r7: fmt(r7),
+            r8: fmt(r8),
+            r9: fmt(r9)
+          };
+        },
+        diagramTemplateId: 'shorts-diagram'
+      }
+    };
+
+    let currentPatternKey = 'pants';
+
+    function getAllInputs(pattern) {
+      return pattern.sections.flatMap(sec => sec.inputs);
+    }
+
+    function renderPattern(key) {
+      const pattern = PATTERNS[key] || PATTERNS.pants;
+      currentPatternKey = key in PATTERNS ? key : 'pants';
+
+      const select = document.getElementById('patternSelect');
+      select.value = currentPatternKey;
+
+      const table = document.getElementById('calcTable');
+      table.innerHTML = '';
+
+      pattern.sections.forEach(sec => {
+        const headerRow = document.createElement('tr');
+        headerRow.className = 'section-header';
+        headerRow.innerHTML = `
+          <td>${sec.title}</td>
+          <td class="value"><input type="text" disabled></td>
+          `;
+        table.appendChild(headerRow);
+
+        sec.inputs.forEach(inp => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="label">${inp.label}</td>
+            <td class="value"><input type="text" inputmode="decimal" id="in_${inp.id}" value="${inp.default}"></td>
+          `;
+          table.appendChild(tr);
+        });
+
+        /*const spacer = document.createElement('tr');
+        spacer.className = 'spacer';
+        spacer.innerHTML = '<td colspan="2"></td>';
+        table.appendChild(spacer);*/
+      });
+
+      const outHeader = document.createElement('tr');
+      outHeader.className = 'section-header';
+      outHeader.innerHTML = `
+          <td>Размеры на чертеже</td>
+          <td class="value"><input type="text" disabled></td>
+          `;
+      table.appendChild(outHeader);
+
+      pattern.outputs.forEach(out => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="label">${out.label}</td>
+          <td class="value"><input type="text" id="out_${out.id}" disabled></td>
+        `;
+        table.appendChild(tr);
+      });
+
+      getAllInputs(pattern).forEach(inp => {
+        document.getElementById(`in_${inp.id}`).addEventListener('input', calculate);
+      });
+
+      const diagramBox = document.getElementById('diagramBox');
+      const tpl = document.getElementById(pattern.diagramTemplateId);
+      diagramBox.innerHTML = '';
+      diagramBox.appendChild(tpl.content.cloneNode(true));
+
+      calculate();
+    }
+
+    function validateAndParse(inp) {
+      const el = document.getElementById(`in_${inp.id}`);
+      const raw = el.value.replace(',', '.').trim();
+      const isValidFormat = /^\d+(\.\d+)?$/.test(raw);
+      const num = parseFloat(raw);
+      const isValidValue = isValidFormat && Number.isFinite(num) && (inp.allowZero ? num >= 0 : num > 0);
+
+      if (!isValidValue) {
+        el.classList.add('invalid');
+        return null;
+      } else {
+        el.classList.remove('invalid');
+        return num;
+      }
+    }
+
+    function clearOutputs(pattern) {
+      pattern.outputs.forEach(out => {
+        document.getElementById(`out_${out.id}`).value = '';
+      });
+    }
+
+    function calculate() {
+      const pattern = PATTERNS[currentPatternKey];
+      const values = {};
+      let hasError = false;
+
+      getAllInputs(pattern).forEach(inp => {
+        const parsed = validateAndParse(inp);
+        if (parsed === null) {
+          hasError = true;
+        } else {
+          values[inp.id] = parsed;
+        }
+      });
+
+      if (hasError) {
+        clearOutputs(pattern);
+        return;
+      }
+
+      const results = pattern.compute(values);
+      pattern.outputs.forEach(out => {
+        document.getElementById(`out_${out.id}`).value = results[out.id];
+      });
+    }
+
+    function syncFromHash() {
+      const hashKey = window.location.hash.replace('#', '').trim();
+      const targetKey = hashKey in PATTERNS ? hashKey : 'pants';
+      if (window.location.hash !== `#${targetKey}`) {
+        history.replaceState(null, '', `#${targetKey}`);
+      }
+      renderPattern(targetKey);
+    }
+
+    document.getElementById('patternSelect').addEventListener('change', (e) => {
+      const nextKey = e.target.value;
+      window.location.hash = nextKey;
+    });
+
+/*
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const pattern = PATTERNS[currentPatternKey];
+      getAllInputs(pattern).forEach(inp => {
+        const el = document.getElementById(`in_${inp.id}`);
+        el.value = inp.default;
+        el.classList.remove('invalid');
+      });
+      calculate();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+*/
+
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+
+  // 1. Открыть встроенный SVG в новой вкладке
+  function openSvgInNewTab(svgElement) {
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svgElement);
+    if (!source.includes('xmlns="http://')) {
+      source = source.replace('<svg', '<svg xmlns="http://w3.org"');
+    }
+    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+  }
+
+  </script>
+</body>
+</html>
